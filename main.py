@@ -158,6 +158,7 @@ def solve_instance(masks_in, U):
             best_e = e
         cand = [m & uncovered for m in elem_cands[best_e]]
         cand.sort(key=int.bit_count, reverse=True)
+        cand = list(dict.fromkeys(cand))
         # drop locally dominated candidates
         kept = []
         for g in cand:
